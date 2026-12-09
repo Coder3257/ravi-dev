@@ -8,5 +8,6 @@ export async function createPaymentIntent(amount: number) {
   return stripe.paymentIntents.create({
     amount,
     currency: 'usd',
+    allowed_payment_method_types: ['card'],
   });
 }
